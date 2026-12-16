@@ -17,3 +17,6 @@ code is retained in comments in `index.html`.
 
 Large source videos are kept locally in `videos-original/`. The compressed
 copies in `videos/` are the files used by the site and committed to Git.
+All 46 site videos are 720p-or-smaller H.264/AAC MP4 files. Each has a small
+JPEG preview in the same folder. The gallery loads video data only when a card
+is near the screen.

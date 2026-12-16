@@ -18,27 +18,27 @@ window.BUSINESS_ROOM_VIDEOS = [
   {
     "title": "copy_25678399-2A26-48F9-B83E-51317E6DB9E7",
     "category": "BTS",
-    "videoPath": "/videos/BTS/copy_25678399-2A26-48F9-B83E-51317E6DB9E7.mov"
+    "videoPath": "/videos/BTS/copy_25678399-2A26-48F9-B83E-51317E6DB9E7.mp4"
   },
   {
     "title": "copy_3CAEC626-AA87-4CA5-8F28-B92EE7E1D37B",
     "category": "BTS",
-    "videoPath": "/videos/BTS/copy_3CAEC626-AA87-4CA5-8F28-B92EE7E1D37B.mov"
+    "videoPath": "/videos/BTS/copy_3CAEC626-AA87-4CA5-8F28-B92EE7E1D37B.mp4"
   },
   {
     "title": "copy_3E88207D-774D-4993-B73A-DCD475CA2420",
     "category": "BTS",
-    "videoPath": "/videos/BTS/copy_3E88207D-774D-4993-B73A-DCD475CA2420.mov"
+    "videoPath": "/videos/BTS/copy_3E88207D-774D-4993-B73A-DCD475CA2420.mp4"
   },
   {
     "title": "copy_96C95DC8-BFD5-4463-825E-660EE3BC1B57",
     "category": "BTS",
-    "videoPath": "/videos/BTS/copy_96C95DC8-BFD5-4463-825E-660EE3BC1B57.mov"
+    "videoPath": "/videos/BTS/copy_96C95DC8-BFD5-4463-825E-660EE3BC1B57.mp4"
   },
   {
     "title": "copy_B49CDCB4-5A43-4830-B87F-308CE860C6B7",
     "category": "BTS",
-    "videoPath": "/videos/BTS/copy_B49CDCB4-5A43-4830-B87F-308CE860C6B7.mov"
+    "videoPath": "/videos/BTS/copy_B49CDCB4-5A43-4830-B87F-308CE860C6B7.mp4"
   },
   {
     "title": "Behind every fairy-tale reception is a vision, a dream, and a team that brings it to life 💖Here’",
@@ -53,7 +53,7 @@ window.BUSINESS_ROOM_VIDEOS = [
   {
     "title": "copy_CA9882B5-A4F4-4142-9021-3ABB9C8873F8",
     "category": "Event management",
-    "videoPath": "/videos/Event management/copy_CA9882B5-A4F4-4142-9021-3ABB9C8873F8.mov"
+    "videoPath": "/videos/Event management/copy_CA9882B5-A4F4-4142-9021-3ABB9C8873F8.mp4"
   },
   {
     "title": "From hospitality to handcrafted vibes — we bring traditions alive 💫Here’s a glimpse of our hospi",
@@ -98,12 +98,12 @@ window.BUSINESS_ROOM_VIDEOS = [
   {
     "title": "copy_DA88857D-75E1-4100-8D6A-2BA28A866943",
     "category": "interiors & architects",
-    "videoPath": "/videos/interiors & architects/copy_DA88857D-75E1-4100-8D6A-2BA28A866943.mov"
+    "videoPath": "/videos/interiors & architects/copy_DA88857D-75E1-4100-8D6A-2BA28A866943.mp4"
   },
   {
     "title": "copy_EBB3B60B-856D-4068-8EFC-F72236C5D760",
     "category": "interiors & architects",
-    "videoPath": "/videos/interiors & architects/copy_EBB3B60B-856D-4068-8EFC-F72236C5D760.mov"
+    "videoPath": "/videos/interiors & architects/copy_EBB3B60B-856D-4068-8EFC-F72236C5D760.mp4"
   },
   {
     "title": "Designed to save space. Engineered to elevate it. Meet the new era of @parameswri_interiors Desi",
@@ -158,12 +158,12 @@ window.BUSINESS_ROOM_VIDEOS = [
   {
     "title": "5595caf2-1c9a-40c3-af28-4bbd79135718",
     "category": "Real Estate",
-    "videoPath": "/videos/Real Estate/5595caf2-1c9a-40c3-af28-4bbd79135718.mov"
+    "videoPath": "/videos/Real Estate/5595caf2-1c9a-40c3-af28-4bbd79135718.mp4"
   },
   {
     "title": "bfefa4d5-62d9-4fe8-baec-2537a8714203",
     "category": "Real Estate",
-    "videoPath": "/videos/Real Estate/bfefa4d5-62d9-4fe8-baec-2537a8714203.mov"
+    "videoPath": "/videos/Real Estate/bfefa4d5-62d9-4fe8-baec-2537a8714203.mp4"
   },
   {
     "title": "From Klickpin.com- Creative rustic wedding sign ideas that feel fresh elevated and surprisingly easy to recreate at home for anyone who loves beau",
@@ -208,12 +208,12 @@ window.BUSINESS_ROOM_VIDEOS = [
   {
     "title": "IMG_3671",
     "category": "Talking head videos",
-    "videoPath": "/videos/Talking head videos/IMG_3671.mov"
+    "videoPath": "/videos/Talking head videos/IMG_3671.mp4"
   },
   {
     "title": "IMG_3946",
     "category": "Talking head videos",
-    "videoPath": "/videos/Talking head videos/IMG_3946.mov"
+    "videoPath": "/videos/Talking head videos/IMG_3946.mp4"
   },
   {
     "title": "IMG_8425",

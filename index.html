@@ -2332,6 +2332,7 @@
       let requestId = 0;
       let searchTimer;
       let localVideos = [];
+      let videoObserver;
 
       function renderFilters() {
         const tabs = [{ id: null, name: "All Work" }, ...categories];
@@ -2362,8 +2363,32 @@
 
       function videoCard(v) {
         const src = safeVideoPath(v.videoPath);
+        const poster = safeVideoPath(v.videoPath.replace(/\.[^.]+$/, ".jpg"));
         // Title display is paused at the client's request: <h3>${escapeHtml(v.title)}</h3>
-        return `<article class="project"><div class="poster"><video preload="metadata" controls playsinline${src ? ` src="${escapeHtml(src)}#t=0.1"` : ""}></video></div></article>`;
+        return `<article class="project"><div class="poster"><video preload="none" controls playsinline${poster ? ` poster="${escapeHtml(poster)}"` : ""}${src ? ` data-src="${escapeHtml(src)}#t=0.1"` : ""}></video></div></article>`;
+      }
+
+      function loadVisibleVideos() {
+        const videos = $("gallery").querySelectorAll("video[data-src]");
+        const loadVideo = (video) => {
+          video.src = video.dataset.src;
+          delete video.dataset.src;
+          video.preload = "metadata";
+        };
+        if (!("IntersectionObserver" in window)) {
+          videos.forEach(loadVideo);
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            loadVideo(entry.target);
+            observer.unobserve(entry.target);
+          }),
+          { rootMargin: "500px 0px" },
+        );
+        videoObserver = observer;
+        videos.forEach((video) => observer.observe(video));
       }
 
       function showMessage(text) {
@@ -2439,6 +2464,7 @@
 
       function loadVideos(reset) {
         ++requestId;
+        if (videoObserver) videoObserver.disconnect();
         $("gallery").replaceChildren();
         $("loadMoreWrap").hidden = true;
         $("count").textContent = "";
@@ -2454,6 +2480,7 @@
           return;
         }
         $("gallery").insertAdjacentHTML("beforeend", matching.map(videoCard).join(""));
+        loadVisibleVideos();
         const total = matching.length;
         $("count").textContent =
           `${total} video project${total === 1 ? "" : "s"} shown`;
