@@ -1354,7 +1354,7 @@
         letter-spacing: 0.02em;
         color: var(--muted);
       }
-      /* Portfolio from Supabase: inline video cards and load more */
+      /* Portfolio video cards and load more */
       .poster {
         height: auto;
         aspect-ratio: 4 / 5;
@@ -1845,7 +1845,7 @@
                 into compelling content.
               </p>
             </div>
-            <span class="pill">12 curated categories</span>
+            <span class="pill" id="categoryCount">Curated categories</span>
           </div>
           <div aria-label="Filter portfolio" class="filters" id="filters"></div>
           <div class="tools">
@@ -2271,6 +2271,7 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="config.js"></script>
+    <script src="business_room.js"></script>
     <script>
       // Public (anon) Supabase client only; row-level security guards the data.
       const PAGE_SIZE = 12;
@@ -2295,6 +2296,23 @@
           return "";
         }
       };
+      const safeVideoPath = (path) => {
+        if (typeof path !== "string" || !path.startsWith("/videos/")) return "";
+        try {
+          if (window.location.protocol === "file:") {
+            const folder = new URL("videos/", document.baseURI);
+            const url = new URL(path.slice(1), document.baseURI);
+            return url.href.startsWith(folder.href) ? url.href : "";
+          }
+          const url = new URL(path, window.location.origin);
+          return url.origin === window.location.origin &&
+            url.pathname.startsWith("/videos/")
+            ? url.href
+            : "";
+        } catch (e) {
+          return "";
+        }
+      };
       const configured =
         typeof SUPABASE_URL === "string" &&
         /^https:\/\//.test(SUPABASE_URL) &&
@@ -2313,6 +2331,7 @@
       let loaded = 0;
       let requestId = 0;
       let searchTimer;
+      let localVideos = [];
 
       function renderFilters() {
         const tabs = [{ id: null, name: "All Work" }, ...categories];
@@ -2332,17 +2351,26 @@
         );
       }
 
+      /* Supabase video card, retained for later use.
       function videoCard(v) {
         const src = safeUrl(v.video_url);
         const poster = safeUrl(v.poster_url);
         const cat = categories.find((c) => String(c.id) === String(v.category_id));
         return `<article class="project"><div class="poster"><video preload="${poster ? "none" : "metadata"}" controls playsinline${poster ? ` poster="${escapeHtml(poster)}"` : ""}${src ? ` src="${escapeHtml(src)}${poster ? "" : "#t=0.1"}"` : ""}></video></div><div class="project-body">${cat ? `<div class="tag">${escapeHtml(cat.name)}</div>` : ""}<h3>${escapeHtml(v.title)}</h3>${v.location ? `<p>${escapeHtml(v.location)}</p>` : ""}</div></article>`;
       }
+      */
+
+      function videoCard(v) {
+        const src = safeVideoPath(v.videoPath);
+        // Title display is paused at the client's request: <h3>${escapeHtml(v.title)}</h3>
+        return `<article class="project"><div class="poster"><video preload="metadata" controls playsinline${src ? ` src="${escapeHtml(src)}#t=0.1"` : ""}></video></div></article>`;
+      }
 
       function showMessage(text) {
         $("gallery").innerHTML = `<div class="empty"><p>${escapeHtml(text)}</p></div>`;
       }
 
+      /* Supabase portfolio loader, retained for later use.
       async function loadVideos(reset) {
         const id = ++requestId;
         const more = $("loadMore");
@@ -2406,6 +2434,50 @@
           else categories = data || [];
         }
         renderFilters();
+      }
+      */
+
+      function loadVideos(reset) {
+        ++requestId;
+        $("gallery").replaceChildren();
+        $("loadMoreWrap").hidden = true;
+        $("count").textContent = "";
+        const term = $("search").value.trim().toLowerCase();
+        const matching = localVideos.filter(
+          (v) =>
+            (!activeCategory || v.category === activeCategory) &&
+            (!term || v.title.toLowerCase().includes(term) ||
+              v.category.toLowerCase().includes(term)),
+        );
+        if (!matching.length) {
+          showMessage("New work coming soon.");
+          return;
+        }
+        $("gallery").insertAdjacentHTML("beforeend", matching.map(videoCard).join(""));
+        const total = matching.length;
+        $("count").textContent =
+          `${total} video project${total === 1 ? "" : "s"} shown`;
+      }
+
+      async function loadCategories() {
+        try {
+          const data = window.BUSINESS_ROOM_VIDEOS;
+          if (!Array.isArray(data)) throw new Error("Expected a video list in business_room.js");
+          localVideos = data.filter(
+            (v) =>
+              v && typeof v.title === "string" &&
+              typeof v.category === "string" && safeVideoPath(v.videoPath),
+          );
+          categories = [...new Set(localVideos.map((v) => v.category))].map(
+            (name) => ({ id: name, name }),
+          );
+          $("categoryCount").textContent = `${categories.length} curated categories`;
+          renderFilters();
+          loadVideos(true);
+        } catch (error) {
+          console.error("Could not load business_room.js:", error);
+          showMessage("We couldn't load our work right now. Please try again shortly.");
+        }
       }
 
       function openModal(id) {
@@ -2527,7 +2599,7 @@
       };
       $("year").textContent = new Date().getFullYear();
       renderFilters();
-      loadCategories().then(() => loadVideos(true));
+      loadCategories();
     </script>
     <script>
       (function () {

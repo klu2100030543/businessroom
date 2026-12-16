@@ -23,9 +23,20 @@ supabase_storage.sql
 *.log
 node_modules/
 
-# Videos are uploaded through the admin page, never stored in the repo
+# Keep videos elsewhere ignored, but allow local portfolio videos in /videos.
 *.mp4
 *.mov
 *.MOV
 *.webm
+!/videos/*.mp4
+!/videos/*.mov
+!/videos/*.MOV
+!/videos/*.webm
+!/videos/**/*.mp4
+!/videos/**/*.mov
+!/videos/**/*.MOV
+!/videos/**/*.webm
+
+# Local backups of large source videos; the optimized copies stay in /videos.
+/videos-original/
 
