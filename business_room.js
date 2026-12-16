@@ -96,11 +96,6 @@ window.BUSINESS_ROOM_VIDEOS = [
     "videoPath": "/videos/interiors & architects/copy_3B32D3AE-262C-4F81-A0FD-67018ADB76E7.mp4"
   },
   {
-    "title": "copy_DA88857D-75E1-4100-8D6A-2BA28A866943",
-    "category": "interiors & architects",
-    "videoPath": "/videos/interiors & architects/copy_DA88857D-75E1-4100-8D6A-2BA28A866943.mp4"
-  },
-  {
     "title": "copy_EBB3B60B-856D-4068-8EFC-F72236C5D760",
     "category": "interiors & architects",
     "videoPath": "/videos/interiors & architects/copy_EBB3B60B-856D-4068-8EFC-F72236C5D760.mp4"
